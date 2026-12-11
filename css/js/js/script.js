@@ -12,15 +12,15 @@
   },
 };
 
-console.log(developer.name);
 console.log(developer.position);
+console.log(developer.name);
 console.log(typeof developer.age);
-console.log(typeof developer.projectCount);
 console.log(typeof developer.isAvailable);
-console.log(developer.contacts.email);
+console.log(typeof developer.projectCount);
 console.log(developer.contacts.phone);
-console.log(developer.contacts.city);
+console.log(developer.contacts.email);
 console.log(developer["name"]);
+console.log(developer.contacts.city);
 console.log(developer["contacts"]["city"]);
 
 let targetKey = "name";
