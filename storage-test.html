@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест LocalStorage</title>
+</head>
+<body>
+<h1>Тест методов LocalStorage</h1>
+<p>Открывать на отдельном origin (другой порт), результат смотреть в консоли.</p>
+<script>
+    // Защита: clear() нельзя запускать там, где лежат настройки сайта
+    const siteKeys = ["theme", "filters", "favorites", "draft"];
+    if (siteKeys.some((key) => localStorage.getItem(key) !== null)) {
+        console.warn("Это origin рабочего сайта. Тест остановлен.");
+    } else {
+        console.log("После перезагрузки demo =", localStorage.getItem("demo"));
+
+        localStorage.clear();
+        console.log("1) length после clear():", localStorage.length);
+        localStorage.setItem("demo", "42");
+        localStorage.setItem("lang", "ru");
+        console.log("2) length после setItem():", localStorage.length);
+        console.log("3) getItem('demo'):", localStorage.getItem("demo"));
+        console.log("4) key(0):", localStorage.key(0));
+        localStorage.removeItem("lang");
+        console.log("5) length после removeItem():", localStorage.length);
+        console.log("6) отсутствующий ключ:", localStorage.getItem("lang"));
+    }
+</script>
+</body>
+</html>
