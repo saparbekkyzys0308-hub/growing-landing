@@ -1864,3 +1864,96 @@ body.dark .project-search input {
     min-height: 1.2rem;
     line-height: 1.2rem
 }
+
+/* ===== Лабораторная №14: избранное и состояния формы ===== */
+[hidden] {
+    display: none !important
+}
+
+.project-card {
+    position: relative
+}
+
+.favorite-btn {
+    position: absolute;
+    top: .8rem;
+    right: .8rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #7455e8;
+    font-size: 1.4rem;
+    box-shadow: 0 .4rem 1rem #00000030
+}
+
+.favorite-btn[aria-pressed="true"] {
+    color: #e0446b
+}
+
+.favorites-toggle {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    border-radius: 10rem;
+    padding: .7rem 1.1rem;
+    font-weight: 700
+}
+
+.favorites-toggle.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff
+}
+
+body.dark .favorites-toggle:not(.active) {
+    background: #23223a
+}
+
+.favorite-btn:focus-visible, .favorites-toggle:focus-visible {
+    outline: 2px solid #b6a3ff;
+    outline-offset: 2px
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .75rem 1rem;
+    border-radius: .75rem;
+    font-weight: 700
+}
+
+.status.loading {
+    background: #eef2ff;
+    color: #6d28d9
+}
+
+.status.success {
+    background: #ecfdf5;
+    color: #15803d
+}
+
+.status.error {
+    background: #fef2f2;
+    color: #b91c1c
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #c7d2fe;
+    border-top-color: #7c3aed;
+    border-radius: 50%;
+    animation: spin 1s linear infinite
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
