@@ -1223,5 +1223,3 @@ function stopSlider() {
 slider.addEventListener("mouseenter", stopSlider);
 slider.addEventListener("mouseleave", startSlider);
 startSlider(); // первый отзыв уже отрисован выше
-
-/////////////////////////////////////////////////////
